@@ -1,21 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --primary: #FF6B6B;
-  --secondary: #4ECDC4;
-  --accent: #FFE66D;
-  --dark: #1a1a2e;
-  --light: #F7F9FC;
-  --background: #F7F9FC;
-  --foreground: #1a1a2e;
+  --primary: #FFAFCC;      /* pink */
+  --secondary: #A2D2FF;    /* blue */
+  --accent: #CDB4DB;       /* lavender */
+  --light-pink: #FFC8DD;
+  --light-blue: #BDE0FE;
+  --dark: #2d1b69;         /* deep purple for text */
+  --background: #fdf8ff;
+  --foreground: #2d1b69;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-primary: var(--primary);
-  --color-secondary: var(--secondary);
-  --color-accent: var(--accent);
 }
 
 * { box-sizing: border-box; }
@@ -51,7 +49,7 @@ body {
 
 /* Gradient text */
 .gradient-text {
-  background: linear-gradient(135deg, #FF6B6B, #4ECDC4);
+  background: linear-gradient(135deg, #FFAFCC, #CDB4DB, #A2D2FF);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -63,8 +61,8 @@ body {
   50% { transform: translateY(-12px); }
 }
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(255,107,107,0.3); }
-  50% { box-shadow: 0 0 40px rgba(78,205,196,0.5); }
+  0%, 100% { box-shadow: 0 0 24px rgba(205,180,219,0.5); }
+  50% { box-shadow: 0 0 48px rgba(162,210,255,0.6); }
 }
 @keyframes slide-up {
   from { opacity: 0; transform: translateY(30px); }
@@ -78,14 +76,20 @@ body {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
+@keyframes drift {
+  0%, 100% { transform: translateX(0) translateY(0); }
+  33% { transform: translateX(12px) translateY(-8px); }
+  66% { transform: translateX(-8px) translateY(10px); }
+}
 
 .float-anim { animation: float 4s ease-in-out infinite; }
 .pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
 .slide-up { animation: slide-up 0.6s ease forwards; }
 .spin-slow { animation: spin-slow 20s linear infinite; }
+.drift-anim { animation: drift 8s ease-in-out infinite; }
 
 .badge-shimmer {
-  background: linear-gradient(90deg, #FF6B6B 0%, #FFE66D 33%, #4ECDC4 66%, #FF6B6B 100%);
+  background: linear-gradient(90deg, #FFAFCC 0%, #CDB4DB 33%, #A2D2FF 66%, #FFAFCC 100%);
   background-size: 200% auto;
   animation: shimmer 3s linear infinite;
 }
@@ -94,15 +98,11 @@ body {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #FF6B6B, #4ECDC4);
-  box-shadow: 0 0 0 4px rgba(255,107,107,0.2);
+  box-shadow: 0 0 0 4px rgba(205,180,219,0.3);
   flex-shrink: 0;
 }
 
-.course-card-hover {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-.course-card-hover:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 40px rgba(0,0,0,0.12);
-}
+/* Pastel card bg */
+.card-lavender { background: linear-gradient(135deg, #f5eeff, #ede4ff); }
+.card-pink     { background: linear-gradient(135deg, #fff0f5, #ffe5ef); }
+.card-blue     { background: linear-gradient(135deg, #eef7ff, #e2f0ff); }

@@ -6,8 +6,11 @@ const coursesData: Record<string, {
   icon: string;
   name: string;
   subtitle: string;
-  color: string;
   bgGrad: string;
+  accentColor: string;
+  textColor: string;
+  lightBg: string;
+  borderColor: string;
   overview: string;
   target: string;
   sessions: string;
@@ -21,8 +24,11 @@ const coursesData: Record<string, {
     icon: "🎒",
     name: "Tiếng Anh Tiểu Học",
     subtitle: "Dành cho học sinh Lớp 1 – 5",
-    color: "#4ECDC4",
-    bgGrad: "linear-gradient(135deg, #4ECDC4, #44b3ac)",
+    bgGrad: "linear-gradient(135deg, #BDE0FE, #A2D2FF)",
+    accentColor: "#A2D2FF",
+    textColor: "#1a3d5c",
+    lightBg: "#eef7ff",
+    borderColor: "#BDE0FE",
     overview: "Khóa học kết hợp lộ trình rèn luyện chuyên sâu với chương trình ôn thi học kỳ sách Global Success. Phương pháp Gamification giúp học sinh hứng thú và nhớ lâu hơn.",
     target: "Học sinh lớp 1 – 5",
     sessions: "2-3 buổi/tuần",
@@ -77,8 +83,11 @@ const coursesData: Record<string, {
     icon: "📝",
     name: "Luyện Thi Vào Lớp 10",
     subtitle: "Dành cho học sinh Lớp 9",
-    color: "#FF6B6B",
-    bgGrad: "linear-gradient(135deg, #FF6B6B, #e05555)",
+    bgGrad: "linear-gradient(135deg, #FFC8DD, #FFAFCC)",
+    accentColor: "#FFAFCC",
+    textColor: "#4a1520",
+    lightBg: "#fff0f5",
+    borderColor: "#FFC8DD",
     overview: "Lộ trình 3 giai đoạn được thiết kế chuyên biệt cho kỳ thi tuyển sinh lớp 10, bám sát cấu trúc đề thi mới nhất với đầy đủ dạng bài trắc nghiệm và tự luận.",
     target: "Học sinh lớp 9",
     sessions: "3 buổi/tuần",
@@ -133,8 +142,11 @@ const coursesData: Record<string, {
     icon: "🎓",
     name: "Luyện Thi THPT Quốc Gia",
     subtitle: "Dành cho học sinh Lớp 12",
-    color: "#a855f7",
-    bgGrad: "linear-gradient(135deg, #a855f7, #9333ea)",
+    bgGrad: "linear-gradient(135deg, #CDB4DB, #b89cc8)",
+    accentColor: "#CDB4DB",
+    textColor: "#2d1b69",
+    lightBg: "#f5eeff",
+    borderColor: "#CDB4DB",
     overview: "Chương trình luyện thi THPT QG toàn diện, bám sát cấu trúc đề thi, có set rule làm bài tập về nhà bắt buộc. Mỗi unit học 1 chuyên đề ngữ pháp, từ vựng nâng cao gồm Idioms và Collocations.",
     target: "Học sinh lớp 12",
     sessions: "3 buổi/tuần",
@@ -190,8 +202,11 @@ const coursesData: Record<string, {
     icon: "🌐",
     name: "Luyện Thi VSTEP",
     subtitle: "Cấp độ B1 · B2 · C1",
-    color: "#f59e0b",
-    bgGrad: "linear-gradient(135deg, #f59e0b, #d97706)",
+    bgGrad: "linear-gradient(135deg, #FFAFCC, #FFC8DD)",
+    accentColor: "#FFAFCC",
+    textColor: "#4a1520",
+    lightBg: "#fff0f5",
+    borderColor: "#FFC8DD",
     overview: "24 buổi tập trung tối đa vào 4 kỹ năng và thực chiến phòng thi. Được thiết kế cho sinh viên và người đi làm cần chứng chỉ VSTEP B1/B2/C1.",
     target: "Sinh viên & người đi làm",
     sessions: "2 buổi/tuần · 24 buổi tổng",
@@ -237,8 +252,11 @@ const coursesData: Record<string, {
     icon: "💼",
     name: "Luyện Thi TOEIC",
     subtitle: "Mục tiêu 600+ và 700-800+",
-    color: "#3b82f6",
-    bgGrad: "linear-gradient(135deg, #3b82f6, #2563eb)",
+    bgGrad: "linear-gradient(135deg, #A2D2FF, #BDE0FE)",
+    accentColor: "#A2D2FF",
+    textColor: "#1a3d5c",
+    lightBg: "#eef7ff",
+    borderColor: "#BDE0FE",
     overview: "32 buổi học, lộ trình 3 giai đoạn chuyên sâu. Hai mục tiêu riêng biệt: 600+ (ETS 2023-2024) và 700-800+ (ETS nâng cao + YBM 2025). Thi thử full mock test dưới điều kiện thực tế 120 phút.",
     target: "Sinh viên & người đi làm",
     sessions: "2-3 buổi/tuần · 32 buổi tổng",
@@ -315,35 +333,37 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
     <div className="min-h-screen">
       {/* Hero */}
       <section className="relative overflow-hidden py-20" style={{ background: course.bgGrad }}>
-        <div className="absolute top-0 right-0 w-96 h-96 rounded-full opacity-10 spin-slow"
+        <div className="absolute top-0 right-0 w-96 h-96 rounded-full opacity-20 spin-slow"
           style={{ background: 'radial-gradient(circle, white, transparent)' }} />
         <div className="max-w-5xl mx-auto px-4 relative z-10">
-          <Link href="/courses" className="inline-flex items-center gap-2 text-white/70 hover:text-white text-sm font-medium mb-8 transition-colors">
+          <Link href="/courses" className="inline-flex items-center gap-2 text-sm font-medium mb-8 transition-opacity hover:opacity-70"
+            style={{ color: course.textColor }}>
             ← Quay về Khóa Học
           </Link>
           <div className="flex flex-col md:flex-row items-start gap-8">
             <div className="text-8xl flex-shrink-0 float-anim">{course.icon}</div>
             <div>
-              <div className="text-white/70 font-medium mb-2">{course.subtitle}</div>
-              <h1 className="text-4xl md:text-5xl font-black text-white mb-4">{course.name}</h1>
-              <p className="text-white/90 text-lg leading-relaxed max-w-2xl">{course.overview}</p>
+              <div className="font-medium mb-2 opacity-60" style={{ color: course.textColor }}>{course.subtitle}</div>
+              <h1 className="text-4xl md:text-5xl font-black mb-4" style={{ color: course.textColor }}>{course.name}</h1>
+              <p className="text-lg leading-relaxed max-w-2xl opacity-80" style={{ color: course.textColor }}>{course.overview}</p>
               <div className="flex flex-wrap gap-3 mt-6">
-                <span className="px-4 py-2 rounded-full bg-white/20 text-white text-sm font-semibold">
-                  👤 {course.target}
-                </span>
-                <span className="px-4 py-2 rounded-full bg-white/20 text-white text-sm font-semibold">
-                  ⏱ {course.sessions}
-                </span>
-                <span className="px-4 py-2 rounded-full bg-white/20 text-white text-sm font-semibold">
-                  🗓 Khai giảng {course.startDate}
-                </span>
+                {[
+                  `👤 ${course.target}`,
+                  `⏱ ${course.sessions}`,
+                  `🗓 Khai giảng ${course.startDate}`,
+                ].map((tag) => (
+                  <span key={tag} className="px-4 py-2 rounded-full bg-white/40 text-sm font-semibold"
+                    style={{ color: course.textColor }}>
+                    {tag}
+                  </span>
+                ))}
               </div>
             </div>
           </div>
         </div>
         <div className="absolute bottom-0 left-0 right-0">
           <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" className="w-full h-12">
-            <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#F7F9FC"/>
+            <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#fdf8ff"/>
           </svg>
         </div>
       </section>
@@ -352,35 +372,33 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
         {/* Roadmap */}
         <section>
           <h2 className="text-3xl font-black mb-2 gradient-text">Lộ Trình Học Tập</h2>
-          <p className="text-gray-500 mb-10">Từng bước được thiết kế khoa học để tối ưu kết quả.</p>
+          <p className="text-[#2d1b69]/50 mb-10">Từng bước được thiết kế khoa học để tối ưu kết quả.</p>
 
           <div className="relative">
-            {/* Vertical line */}
             <div className="absolute left-8 top-8 bottom-8 w-0.5 hidden md:block"
-              style={{ background: `linear-gradient(to bottom, ${course.color}, ${course.color}44)` }} />
+              style={{ background: `linear-gradient(to bottom, ${course.accentColor}, ${course.accentColor}44)` }} />
 
             <div className="space-y-6">
               {course.roadmap.map((phase, i) => (
                 <div key={i} className="flex gap-6">
-                  {/* Step number */}
                   <div className="hidden md:flex flex-col items-center flex-shrink-0">
-                    <div className="w-16 h-16 rounded-2xl flex items-center justify-center text-white font-black text-xl shadow-lg z-10"
-                      style={{ background: course.bgGrad }}>
+                    <div className="w-16 h-16 rounded-2xl flex items-center justify-center font-black text-xl shadow-lg z-10"
+                      style={{ background: course.bgGrad, color: course.textColor }}>
                       {i + 1}
                     </div>
                   </div>
-                  {/* Content */}
-                  <div className="flex-1 bg-white rounded-3xl p-8 shadow-md border border-gray-50 hover:shadow-xl transition-all">
-                    <div className="inline-block px-3 py-1 rounded-full text-xs font-bold text-white mb-3"
-                      style={{ background: course.color }}>
+                  <div className="flex-1 bg-white rounded-3xl p-8 shadow-sm hover:shadow-md transition-all border"
+                    style={{ borderColor: `${course.borderColor}50` }}>
+                    <div className="inline-block px-3 py-1 rounded-full text-xs font-bold mb-3 text-white"
+                      style={{ background: course.accentColor, color: course.textColor }}>
                       {phase.phase}
                     </div>
-                    <h3 className="text-xl font-black text-gray-800 mb-4">{phase.title}</h3>
+                    <h3 className="text-xl font-black text-[#2d1b69] mb-4">{phase.title}</h3>
                     <ul className="space-y-2">
                       {phase.items.map((item, j) => (
-                        <li key={j} className="flex items-start gap-3 text-sm text-gray-600">
-                          <span className="mt-0.5 w-5 h-5 rounded-full flex-shrink-0 flex items-center justify-center text-white text-xs font-bold"
-                            style={{ background: course.color }}>✓</span>
+                        <li key={j} className="flex items-start gap-3 text-sm text-[#2d1b69]/70">
+                          <span className="mt-0.5 w-5 h-5 rounded-full flex-shrink-0 flex items-center justify-center text-xs font-bold"
+                            style={{ background: course.lightBg, color: course.textColor }}>✓</span>
                           {item}
                         </li>
                       ))}
@@ -397,12 +415,13 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
           <h2 className="text-3xl font-black mb-8 gradient-text">Giáo Trình Sử Dụng</h2>
           <div className="grid sm:grid-cols-2 gap-4">
             {course.curriculum.map((item, i) => (
-              <div key={i} className="flex items-center gap-4 bg-white rounded-2xl p-5 shadow-md border border-gray-50 hover:shadow-lg transition-all">
-                <div className="w-10 h-10 rounded-xl flex items-center justify-center text-white font-bold flex-shrink-0"
-                  style={{ background: course.bgGrad }}>
+              <div key={i} className="flex items-center gap-4 bg-white rounded-2xl p-5 shadow-sm border hover:shadow-md transition-all"
+                style={{ borderColor: `${course.borderColor}40` }}>
+                <div className="w-10 h-10 rounded-xl flex items-center justify-center font-bold flex-shrink-0"
+                  style={{ background: course.bgGrad, color: course.textColor }}>
                   {i + 1}
                 </div>
-                <span className="text-gray-700 font-medium text-sm">{item}</span>
+                <span className="text-[#2d1b69] font-medium text-sm">{item}</span>
               </div>
             ))}
           </div>
@@ -413,20 +432,22 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
           <h2 className="text-3xl font-black mb-8 gradient-text">Tài Liệu Mẫu</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {course.materials.map((mat, i) => (
-              <div key={i} className="bg-white rounded-2xl p-6 shadow-md border border-gray-50 text-center hover:shadow-lg hover:-translate-y-1 transition-all cursor-pointer group">
+              <div key={i} className="bg-white rounded-2xl p-6 shadow-sm border text-center hover:shadow-md hover:-translate-y-1 transition-all cursor-pointer group"
+                style={{ borderColor: `${course.borderColor}40` }}>
                 <div className="text-4xl mb-3 group-hover:scale-110 transition-transform">{mat.icon}</div>
-                <p className="font-bold text-gray-800 text-sm mb-1">{mat.name}</p>
-                <p className="text-xs px-2 py-1 rounded-full inline-block text-white font-medium"
-                  style={{ background: course.color }}>
+                <p className="font-bold text-[#2d1b69] text-sm mb-2">{mat.name}</p>
+                <p className="text-xs px-2 py-1 rounded-full inline-block font-medium"
+                  style={{ background: course.lightBg, color: course.textColor }}>
                   {mat.type}
                 </p>
               </div>
             ))}
           </div>
-          <div className="mt-6 p-6 rounded-2xl text-center" style={{ background: `${course.color}15`, border: `2px dashed ${course.color}44` }}>
-            <p className="text-gray-600 text-sm">
+          <div className="mt-6 p-6 rounded-2xl text-center border-2 border-dashed"
+            style={{ background: course.lightBg, borderColor: `${course.accentColor}60` }}>
+            <p className="text-[#2d1b69]/70 text-sm">
               📩 Nhận tài liệu mẫu miễn phí khi đăng ký tư vấn —{" "}
-              <a href="tel:0376576708" className="font-bold" style={{ color: course.color }}>
+              <a href="tel:0376576708" className="font-bold" style={{ color: course.textColor }}>
                 Liên hệ ngay: 037 657 6708
               </a>
             </p>
@@ -435,16 +456,16 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
 
         {/* CTA */}
         <section className="rounded-3xl p-10 text-center text-white shadow-xl"
-          style={{ background: 'linear-gradient(135deg, #1a1a2e, #0f3460)' }}>
+          style={{ background: 'linear-gradient(135deg, #3d1b70, #6b3fa0)' }}>
           <h2 className="text-3xl font-black mb-3">Sẵn sàng bắt đầu?</h2>
-          <p className="text-gray-300 mb-8 max-w-lg mx-auto">
+          <p className="text-white/60 mb-8 max-w-lg mx-auto">
             Khai giảng {course.startDate} · Số lượng chỗ có hạn.
             Liên hệ Ms. Duyên ngay để đăng ký và được kiểm tra trình độ miễn phí!
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <a href="tel:0376576708"
-              className="px-8 py-3 rounded-full font-bold text-white shadow-lg hover:opacity-90 hover:scale-105 transition-all"
-              style={{ background: course.bgGrad }}>
+              className="px-8 py-3 rounded-full font-bold shadow-lg hover:opacity-90 hover:scale-105 transition-all"
+              style={{ background: course.bgGrad, color: course.textColor }}>
               📞 Đăng Ký Ngay
             </a>
             <a href="mailto:duyenho983@gmail.com"
@@ -453,7 +474,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
             </a>
           </div>
           <div className="mt-8">
-            <Link href="/courses" className="text-gray-400 hover:text-white text-sm transition-colors">
+            <Link href="/courses" className="text-white/40 hover:text-white/70 text-sm transition-colors">
               ← Xem tất cả khóa học
             </Link>
           </div>

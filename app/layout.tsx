@@ -26,16 +26,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="vi" className={`${inter.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-[#F7F9FC]">
+      <body className="min-h-full flex flex-col" style={{ background: '#fdf8ff' }}>
         <Navbar />
         <main className="flex-1 pt-16">{children}</main>
-        <footer className="text-center py-6 text-sm text-gray-500 border-t border-gray-100 bg-white">
+        <footer className="text-center py-6 text-sm text-[#2d1b69]/60 border-t border-[#FFC8DD]/30 bg-white">
           © 2026 Anh Ngữ Ms. Duyên · Liên hệ:{" "}
-          <a href="tel:0376576708" className="font-semibold" style={{ color: '#FF6B6B' }}>
+          <a href="tel:0376576708" className="font-semibold text-[#FFAFCC]">
             037 657 6708
           </a>{" "}
           ·{" "}
-          <a href="mailto:duyenho983@gmail.com" className="font-semibold" style={{ color: '#4ECDC4' }}>
+          <a href="mailto:duyenho983@gmail.com" className="font-semibold text-[#A2D2FF]">
             duyenho983@gmail.com
           </a>
         </footer>
