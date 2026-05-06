@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 const achievements = [
   { icon: "🏆", value: "TOEIC 930", label: "Chứng chỉ quốc tế", color: "#FFAFCC", bg: "#fff0f5" },
@@ -59,9 +60,16 @@ export default function Home() {
           {/* Avatar */}
           <div className="flex-shrink-0 float-anim">
             <div className="relative">
-              <div className="w-48 h-48 md:w-64 md:h-64 rounded-full pulse-glow flex items-center justify-center text-8xl md:text-9xl"
-                style={{ background: 'linear-gradient(135deg, #FFC8DD44, #CDB4DB44)', border: '3px solid rgba(255,255,255,0.25)' }}>
-                👩‍🏫
+              <div className="w-48 h-48 md:w-64 md:h-64 rounded-full pulse-glow overflow-hidden"
+                style={{ border: '4px solid rgba(255,255,255,0.35)' }}>
+                <Image
+                  src="/3067e982-8430-46bf-b290-084901f23edc.jpeg"
+                  alt="Ms. Hồ Thị Mai Duyên"
+                  width={256}
+                  height={256}
+                  className="w-full h-full object-cover object-top"
+                  priority
+                />
               </div>
               <div className="absolute -bottom-3 -right-3 px-3 py-1.5 rounded-full text-[#2d1b69] text-xs font-bold shadow-lg"
                 style={{ background: 'linear-gradient(135deg, #FFAFCC, #FFC8DD)' }}>
