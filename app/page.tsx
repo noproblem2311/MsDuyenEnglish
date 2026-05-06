@@ -149,8 +149,11 @@ export default function Home() {
               <div className="p-4 rounded-2xl" style={{ background: 'linear-gradient(135deg, #eef7ff, #e2f0ff)' }}>
                 <p className="font-bold text-[#2d1b69]">Đại học Ngoại Ngữ</p>
                 <p className="text-sm text-[#2d1b69]/70 mt-1">Chuyên ngành Biên Phiên dịch Tiếng Anh</p>
-                <p className="text-sm font-semibold mt-1 text-[#A2D2FF]" style={{ color: '#6b9fd4' }}>GPA: 3.57/4.0 — Xếp loại Giỏi</p>
-                <p className="text-xs text-[#2d1b69]/40 mt-1">Điểm thi đại học: 9.6</p>
+                <p className="text-sm font-semibold mt-1" style={{ color: '#6b9fd4' }}>GPA: 3.57/4.0 — Xếp loại Giỏi</p>
+              </div>
+              <div className="p-4 rounded-2xl" style={{ background: 'linear-gradient(135deg, #f5eeff, #ede4ff)' }}>
+                <p className="font-bold text-[#2d1b69]">Điểm thi Đại học</p>
+                <p className="text-sm font-semibold mt-1" style={{ color: '#9b6bb5' }}>9.6 / 10</p>
               </div>
               <div className="p-4 rounded-2xl" style={{ background: 'linear-gradient(135deg, #fff0f5, #ffe5ef)' }}>
                 <p className="font-bold text-[#2d1b69]">THPT Phan Châu Trinh</p>
